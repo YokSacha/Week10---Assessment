@@ -1,22 +1,15 @@
-const API_URL = 'https://69fda8a130ad0a6fd1c1355f.mockapi.io/members';
-
 export const getEmployees = async () => {
+
     try {
-        const response = await fetch(API_URL);
+        const response = await fetch('http://localhost:3000/staff');
 
-        if (!response.ok) throw new Error('Network not working.');
+        if (!response.ok) throw new Error('Network response was not ok');
 
-        const data = await response.json();
-
-        return data;
-
+        return await response.json();
     }
 
-    catch (data) {
-
-        console.error("Fetch GET Error", error);
-
+    catch (error) {
+        console.error("Fetch GET Error:", error);
         return [];
     }
-
 };
